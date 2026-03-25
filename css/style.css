@@ -1,0 +1,659 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #000;
+    font-family: 'Courier New', monospace;
+}
+
+#game {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Crosshair */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#crosshair-h,
+#crosshair-v {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #000;
+}
+
+#crosshair-h {
+    width: 20px;
+    height: 2px;
+    top: -1px;
+    left: -10px;
+}
+
+#crosshair-v {
+    width: 2px;
+    height: 20px;
+    top: -10px;
+    left: -1px;
+}
+
+/* Underwater overlay */
+#underwater-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, rgba(0,40,80,0.35) 0%, rgba(0,20,60,0.55) 100%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+}
+
+#underwater-overlay.active {
+    opacity: 1;
+}
+
+/* Inventory button */
+#inventory-btn {
+    position: absolute;
+    top: 10px;
+    right: 130px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    pointer-events: all;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#inventory-btn:hover {
+    background: rgba(50, 50, 100, 0.6);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Game mode buttons */
+#creative-btn,
+#survival-btn {
+    position: absolute;
+    top: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    pointer-events: all;
+    user-select: none;
+    transition: background 0.15s, border-color 0.15s;
+    text-shadow: 1px 1px 2px #000;
+}
+
+#creative-btn { right: 10px; }
+#survival-btn { right: 110px; }
+
+#creative-btn:hover,
+#survival-btn:hover {
+    background: rgba(50, 50, 100, 0.6);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+#creative-btn.active {
+    background: rgba(40, 100, 40, 0.6);
+    border-color: #66cc66;
+}
+
+#survival-btn.active {
+    background: rgba(100, 40, 40, 0.6);
+    border-color: #cc6666;
+}
+
+#gamemode-display {
+    position: absolute;
+    top: 44px;
+    right: 10px;
+    color: #aaa;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* Inventory button position adjust */
+#inventory-btn {
+    right: 220px;
+}
+
+/* Health bar */
+#health-bar {
+    position: absolute;
+    bottom: 82px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #44cc44, #66dd66);
+    transition: width 0.2s ease;
+    border-radius: 2px;
+}
+
+#health-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    text-shadow: 1px 1px 2px #000;
+    pointer-events: none;
+}
+
+/* Chest overlay */
+#chest-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 30;
+    cursor: default;
+}
+
+#chest-container {
+    background: #1a1a2e;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 500px;
+    max-width: 560px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    user-select: none;
+}
+
+#chest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#chest-header h2 {
+    color: #ddd;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+#chest-grid-section {
+    background: #12122a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+#chest-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+#chest-player-section { margin-bottom: 8px; }
+
+#chest-player-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+#chest-hotbar-section { margin-top: 4px; }
+
+#chest-hotbar-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+#chest-cursor-item {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 50;
+    display: none;
+    transform: translate(-50%, -50%);
+}
+
+#chest-cursor-item .inv-item-preview {
+    width: 36px;
+    height: 36px;
+}
+
+#chest-cursor-item .inv-item-count {
+    bottom: -2px;
+    right: 0;
+}
+
+/* Sleep overlay */
+#sleep-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    display: none;
+    transition: opacity 1.5s ease;
+}
+
+#sleep-overlay.active {
+    display: block;
+}
+
+#sleep-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #888;
+    font-size: 28px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px #333;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#sleep-overlay.active #sleep-text {
+    opacity: 1;
+}
+
+/* Hurt overlay */
+#hurt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(180, 0, 0, 0.6) 100%);
+    pointer-events: none;
+    z-index: 8;
+    opacity: 0;
+}
+
+/* Hotbar */
+#hotbar {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.hotbar-slot {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hotbar-slot.selected {
+    border-color: #fff;
+    border-width: 3px;
+}
+
+.hotbar-slot .block-preview {
+    width: 36px;
+    height: 36px;
+    border-radius: 2px;
+    image-rendering: pixelated;
+}
+
+img.block-preview {
+    object-fit: contain;
+}
+
+.hotbar-slot .slot-label {
+    position: absolute;
+    bottom: -14px;
+    font-size: 9px;
+    color: #ccc;
+    white-space: nowrap;
+    text-shadow: 1px 1px 1px #000;
+}
+
+.hotbar-slot .slot-number {
+    position: absolute;
+    top: 1px;
+    left: 3px;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.5);
+    text-shadow: 1px 1px 1px #000;
+}
+
+/* Debug info */
+#debug-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px #000;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Inventory overlay */
+#inventory-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 30;
+    cursor: default;
+}
+
+#inventory-container {
+    background: #1a1a2e;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 500px;
+    max-width: 560px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    user-select: none;
+}
+
+#inv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+#inv-header h2 {
+    color: #ddd;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    margin: 0;
+}
+
+#inv-close-hint {
+    color: #777;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+}
+
+/* Tabs */
+#inv-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.inv-tab {
+    background: #2a2a4a;
+    color: #aaa;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.inv-tab:hover {
+    background: #3a3a5a;
+    color: #ddd;
+}
+
+.inv-tab.active {
+    background: #4a4a7a;
+    color: #fff;
+    border-color: #7777bb;
+}
+
+/* Creative items grid */
+#inv-creative-section {
+    background: #12122a;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 10px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+#inv-creative-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+/* Separator */
+#inv-separator {
+    border-top: 1px solid #333;
+    margin: 6px 0;
+}
+
+/* Section labels */
+.inv-section-label {
+    color: #777;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 4px;
+}
+
+/* Player inventory grid */
+#inv-player-section {
+    margin-bottom: 8px;
+}
+
+#inv-player-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+/* Hotbar grid in inventory */
+#inv-hotbar-section {
+    margin-top: 4px;
+}
+
+#inv-hotbar-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+}
+
+/* Inventory slot */
+.inv-slot {
+    width: 48px;
+    height: 48px;
+    background: #2a2a40;
+    border: 2px solid #3a3a55;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.1s, background 0.1s;
+}
+
+.inv-slot:hover {
+    border-color: #8888cc;
+    background: #3a3a58;
+}
+
+.inv-item-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 2px;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.inv-item-count {
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    text-shadow: 1px 1px 2px #000, -1px -1px 2px #000;
+    pointer-events: none;
+}
+
+/* Hotbar slots in inventory have slightly different border */
+.inv-hotbar-slot {
+    border-color: #5a5a7a;
+}
+
+/* Cursor-held item */
+#inv-cursor-item {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 50;
+    display: none;
+    transform: translate(-50%, -50%);
+}
+
+#inv-cursor-item .inv-item-preview {
+    width: 36px;
+    height: 36px;
+}
+
+#inv-cursor-item .inv-item-count {
+    bottom: -2px;
+    right: 0;
+}
+
+/* Scrollbar for creative grid */
+#inv-creative-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+#inv-creative-section::-webkit-scrollbar-track {
+    background: #12122a;
+}
+
+#inv-creative-section::-webkit-scrollbar-thumb {
+    background: #4a4a6a;
+    border-radius: 3px;
+}
+
+/* Lightning flash overlay */
+#lightning-flash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    pointer-events: none;
+    z-index: 9;
+    display: none;
+    opacity: 0;
+}
+
+/* Lock screen */
+#lock-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    z-index: 20;
+    cursor: pointer;
+}
+
+#lock-screen h1 {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+#lock-screen p {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+#lock-screen .controls-hint {
+    font-size: 14px;
+    color: #aaa;
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 20px;
+}

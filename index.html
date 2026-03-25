@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxel Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <canvas id="game"></canvas>
+
+    <div id="ui-overlay">
+        <div id="crosshair">
+            <div id="crosshair-h"></div>
+            <div id="crosshair-v"></div>
+        </div>
+
+        <div id="inventory-btn">Inventory</div>
+        <div id="creative-btn">Creative</div>
+        <div id="survival-btn">Survival</div>
+        <div id="gamemode-display"></div>
+
+        <div id="underwater-overlay"></div>
+
+        <div id="health-bar">
+            <div id="health-fill"></div>
+            <div id="health-text">20 / 20</div>
+        </div>
+
+        <div id="hotbar">
+            <div class="hotbar-slot selected" data-slot="0"></div>
+            <div class="hotbar-slot" data-slot="1"></div>
+            <div class="hotbar-slot" data-slot="2"></div>
+            <div class="hotbar-slot" data-slot="3"></div>
+            <div class="hotbar-slot" data-slot="4"></div>
+            <div class="hotbar-slot" data-slot="5"></div>
+            <div class="hotbar-slot" data-slot="6"></div>
+            <div class="hotbar-slot" data-slot="7"></div>
+            <div class="hotbar-slot" data-slot="8"></div>
+        </div>
+
+        <div id="debug-info" style="display: none;">
+            <div id="debug-fps"></div>
+            <div id="debug-pos"></div>
+            <div id="debug-chunk"></div>
+            <div id="debug-chunks-loaded"></div>
+            <div id="debug-triangles"></div>
+            <div id="debug-time"></div>
+            <div id="debug-weather"></div>
+            <div id="debug-animals"></div>
+            <div id="debug-mobs"></div>
+            <div id="debug-villagers"></div>
+            <div id="debug-biome"></div>
+        </div>
+    </div>
+
+    <!-- Inventory screen -->
+    <div id="inventory-overlay">
+        <div id="inventory-container">
+            <div id="inv-header">
+                <h2>Inventory</h2>
+                <span id="inv-close-hint">Press E or ESC to close</span>
+            </div>
+            <div id="inv-tabs"></div>
+            <div id="inv-creative-section">
+                <div id="inv-creative-grid"></div>
+            </div>
+            <div id="inv-separator"></div>
+            <div id="inv-player-section">
+                <div class="inv-section-label">Inventory</div>
+                <div id="inv-player-grid"></div>
+            </div>
+            <div id="inv-hotbar-section">
+                <div class="inv-section-label">Hotbar</div>
+                <div id="inv-hotbar-grid"></div>
+            </div>
+        </div>
+        <div id="inv-cursor-item"></div>
+    </div>
+
+    <!-- Chest UI -->
+    <div id="chest-overlay">
+        <div id="chest-container">
+            <div id="chest-header">
+                <h2>Chest</h2>
+                <span class="inv-close-hint">Press E or ESC to close</span>
+            </div>
+            <div id="chest-grid-section">
+                <div class="inv-section-label">Chest</div>
+                <div id="chest-grid"></div>
+            </div>
+            <div id="inv-separator"></div>
+            <div id="chest-player-section">
+                <div class="inv-section-label">Inventory</div>
+                <div id="chest-player-grid"></div>
+            </div>
+            <div id="chest-hotbar-section">
+                <div class="inv-section-label">Hotbar</div>
+                <div id="chest-hotbar-grid"></div>
+            </div>
+        </div>
+        <div id="chest-cursor-item"></div>
+    </div>
+
+    <div id="sleep-overlay">
+        <div id="sleep-text">Sleeping...</div>
+    </div>
+    <div id="hurt-overlay"></div>
+    <div id="lightning-flash"></div>
+
+    <div id="lock-screen">
+        <h1>Voxel Game</h1>
+        <p>Click to play</p>
+        <p class="controls-hint">
+            WASD - Move | Space - Jump | Shift - Sprint<br>
+            Left Click - Break | Right Click - Place<br>
+            1-9 / Scroll - Select Block | E - Inventory | F3 - Debug
+        </p>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
